@@ -25,10 +25,10 @@ public class CadastroPOO {
             System.out.println("7 - Recuperar Dados");
             System.out.println("0 - Finalizar Programa");
             System.out.println("=================================");
-            System.out.print("Escolha uma opção: ");
+            System.out.print("Escolha uma opcao: ");
             
             if (!scanner.hasNextInt()) {
-                System.out.println("Opção inválida!");
+                System.out.println("Opcao invalida!");
                 scanner.next();
                 opcao = -1;
                 continue;
@@ -68,7 +68,7 @@ public class CadastroPOO {
                         repoJuridica.inserir(pj);
                         System.out.println("Pessoa juridica inserida com sucesso.");
                     } else {
-                        System.out.println("Opção de tipo inválida.");
+                        System.out.println("Opcao de tipo invalida.");
                     }
                     break;
 
@@ -96,7 +96,7 @@ public class CadastroPOO {
                             repoFisica.alterar(pf);
                             System.out.println("Dados atualizados com sucesso.");
                         } else {
-                            System.out.println("Pessoa fisica não encontrada.");
+                            System.out.println("Pessoa fisica nao encontrada.");
                         }
                     } else if (tipoAlterar.equals("J")) {
                         System.out.print("Digite o id da empresa a alterar: ");
@@ -115,10 +115,10 @@ public class CadastroPOO {
                             repoJuridica.alterar(pj);
                             System.out.println("Dados atualizados com sucesso.");
                         } else {
-                            System.out.println("Pessoa juridica não encontrada.");
+                            System.out.println("Pessoa juridica nao encontrada.");
                         }
                     } else {
-                        System.out.println("Opção de tipo inválida.");
+                        System.out.println("Opcao de tipo invalida.");
                     }
                     break;
 
@@ -130,15 +130,15 @@ public class CadastroPOO {
                         int id = scanner.nextInt();
                         scanner.nextLine();
                         repoFisica.excluir(id);
-                        System.out.println("Exclusão realizada (se o id existia).");
+                        System.out.println("Exclusao realizada (se o id existia).");
                     } else if (tipoExcluir.equals("J")) {
                         System.out.print("Digite o id da empresa a excluir: ");
                         int id = scanner.nextInt();
                         scanner.nextLine();
                         repoJuridica.excluir(id);
-                        System.out.println("Exclusão realizada (se o id existia).");
+                        System.out.println("Exclusao realizada (se o id existia).");
                     } else {
-                        System.out.println("Opção de tipo inválida.");
+                        System.out.println("Opcao de tipo invalida.");
                     }
                     break;
 
@@ -153,7 +153,7 @@ public class CadastroPOO {
                         if (pf != null) {
                             pf.exibir();
                         } else {
-                            System.out.println("Pessoa fisica não encontrada.");
+                            System.out.println("Pessoa fisica nao encontrada.");
                         }
                     } else if (tipoObter.equals("J")) {
                         System.out.print("Digite o id da empresa a buscar: ");
@@ -163,10 +163,10 @@ public class CadastroPOO {
                         if (pj != null) {
                             pj.exibir();
                         } else {
-                            System.out.println("Pessoa juridica não encontrada.");
+                            System.out.println("Pessoa juridica nao encontrada.");
                         }
                     } else {
-                        System.out.println("Opção de tipo inválida.");
+                        System.out.println("Opcao de tipo invalida.");
                     }
                     break;
 
@@ -174,17 +174,17 @@ public class CadastroPOO {
                     System.out.println("F - Pessoa Fisica | J - Pessoa Juridica");
                     String tipoTodos = scanner.nextLine().toUpperCase();
                     if (tipoTodos.equals("F")) {
-                        System.out.println("--- Pessoas Físicas ---");
+                        System.out.println("--- Pessoas Fisicas ---");
                         for (PessoaFisica p : repoFisica.obterTodos()) {
                             p.exibir();
                         }
                     } else if (tipoTodos.equals("J")) {
-                        System.out.println("--- Pessoas Jurídicas ---");
+                        System.out.println("--- Pessoas Juridicas ---");
                         for (PessoaJuridica p : repoJuridica.obterTodos()) {
                             p.exibir();
                         }
                     } else {
-                        System.out.println("Opção de tipo inválida.");
+                        System.out.println("Opcao de tipo invalida.");
                     }
                     break;
 
@@ -213,11 +213,11 @@ public class CadastroPOO {
                     break;
 
                 case 0:
-                    System.out.println("Finalizando a execução do sistema.");
+                    System.out.println("Finalizando a execucao do sistema.");
                     break;
 
                 default:
-                    System.out.println("Opção inválida, tente novamente.");
+                    System.out.println("Opcao invalida, tente novamente.");
                     break;
             }
 
