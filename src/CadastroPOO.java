@@ -8,11 +8,6 @@ import java.util.Scanner;
 public class CadastroPOO {
 
     public static void main(String[] args) {
-        // testarProcedimento1(); // Descomente para testar a primeira parte do exercício
-        executarProcedimento2();
-    }
-
-    public static void executarProcedimento2() {
         Scanner scanner = new Scanner(System.in);
         PessoaFisicaRepo repoFisica = new PessoaFisicaRepo();
         PessoaJuridicaRepo repoJuridica = new PessoaJuridicaRepo();
@@ -32,7 +27,6 @@ public class CadastroPOO {
             System.out.println("=================================");
             System.out.print("Escolha uma opção: ");
             
-            // Validar entrada para evitar InputMismatchException
             if (!scanner.hasNextInt()) {
                 System.out.println("Opção inválida!");
                 scanner.next();
@@ -40,7 +34,7 @@ public class CadastroPOO {
                 continue;
             }
             opcao = scanner.nextInt();
-            scanner.nextLine(); // Consumir a quebra de linha
+            scanner.nextLine(); 
 
             switch (opcao) {
                 case 1:
@@ -230,35 +224,5 @@ public class CadastroPOO {
         } while (opcao != 0);
 
         scanner.close();
-    }
-
-    public static void testarProcedimento1() {
-        try {
-            System.out.println("=== Testando Repositório Pessoa Física ===");
-            PessoaFisicaRepo repo1 = new PessoaFisicaRepo();
-            repo1.inserir(new PessoaFisica(1, "Ana", "11111111111", 25));
-            repo1.inserir(new PessoaFisica(2, "Carlos", "22222222222", 30));
-            repo1.persistir("pessoas_fisicas_teste.bin");
-
-            PessoaFisicaRepo repo2 = new PessoaFisicaRepo();
-            repo2.recuperar("pessoas_fisicas_teste.bin");
-            for (PessoaFisica pf : repo2.obterTodos()) {
-                pf.exibir();
-            }
-
-            System.out.println("\n=== Testando Repositório Pessoa Jurídica ===");
-            PessoaJuridicaRepo repo3 = new PessoaJuridicaRepo();
-            repo3.inserir(new PessoaJuridica(3, "Empresa A", "33333333000133"));
-            repo3.inserir(new PessoaJuridica(4, "Empresa B", "44444444000144"));
-            repo3.persistir("pessoas_juridicas_teste.bin");
-
-            PessoaJuridicaRepo repo4 = new PessoaJuridicaRepo();
-            repo4.recuperar("pessoas_juridicas_teste.bin");
-            for (PessoaJuridica pj : repo4.obterTodos()) {
-                pj.exibir();
-            }
-        } catch (Exception e) {
-            System.out.println("Erro durante os testes do procedimento 1: " + e.getMessage());
-        }
     }
 }
