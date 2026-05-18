@@ -18,3 +18,4 @@ Abaixo estão as capturas de tela demonstrando o funcionamento do sistema em mod
 
 ![Inclusão de Pessoa e Exibição](imagens/print1.png)
 ![Salvamento dos Arquivos](imagens/print2.png)
+![Recuperação de Dados e Encerramento](imagens/print3.png)
